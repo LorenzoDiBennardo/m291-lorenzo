@@ -60,6 +60,8 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg>
           <label class="invisible" for="recherche">Rechercher un maillot</label>
           <input id="recherche" type="search" placeholder="Ex: Barcelone, 2022, Nike…" autocomplete="off">
+          <ul class="suggestions" id="suggestions" aria-label="Suggestions de clubs" hidden></ul>
+          <p class="invisible" id="annonce-recherche" role="status" aria-live="polite"></p>
         </form>
         <ul class="filtres" aria-label="Filtres">
           <li><button class="puce" type="button" data-filtre="domicile" aria-pressed="false">Domicile</button></li>
@@ -112,6 +114,7 @@
     <p>Projet M291 au CPNV</p>
   </footer>
   <script src="exercices/s12/debounce.js"></script>
+  <script src="exercices/s13/combobox.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

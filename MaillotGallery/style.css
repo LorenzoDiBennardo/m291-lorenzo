@@ -214,7 +214,7 @@ img {
   font: 800 var(--text-base) / 1 var(--font-sans);
   text-decoration: none;
   cursor: pointer;
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  transition: transform 0.2s ease-out, box-shadow 0.2s ease-out, background-color 0.2s ease-out;
 }
 
 .bouton:hover {
@@ -431,6 +431,11 @@ img {
   background: var(--color-surface);
   color: var(--color-text);
   font: 500 var(--text-base) / 1 var(--font-sans);
+  transition: box-shadow 0.2s ease-out;
+}
+
+.recherche input:focus {
+  box-shadow: 4px 4px 0 var(--color-primary);
 }
 
 .recherche input::placeholder {
@@ -453,10 +458,16 @@ img {
   color: var(--color-text);
   font: 700 var(--text-sm) / 1 var(--font-sans);
   cursor: pointer;
+  transition: background-color 0.2s ease-out, color 0.2s ease-out, transform 0.15s ease-out;
 }
 
 .puce:hover {
   background: var(--color-surface-alt);
+}
+
+/* Feedback du clic : la puce s'enfonce un instant, puis passe en noir (filtre actif) */
+.puce:active {
+  transform: scale(0.96);
 }
 
 .puce[aria-pressed="true"] {
@@ -530,12 +541,38 @@ img {
   border: var(--border);
   border-radius: var(--radius-card);
   box-shadow: 4px 4px 0 var(--color-text);
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
 }
 
-.carte:hover {
-  transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0 var(--color-text);
+/* Micro-interaction 1 : élévation au survol et au clavier (« je suis cliquable ») */
+.carte:hover,
+.carte:focus-within {
+  transform: translateY(-4px);
+  box-shadow: 8px 8px 0 var(--color-text);
+}
+
+/* Micro-interaction 2 : fondu des cartes après le fetch (opacité uniquement) */
+@keyframes apparition {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.cartes-grille.entree .carte {
+  animation: apparition 0.4s ease;
+}
+
+/* Micro-interaction 4 (bonus) : skeleton à la place du simple texte « Chargement » */
+@keyframes pulsation {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+.carte-squelette {
+  height: 100%;
+  min-height: 260px;
+  background: var(--color-surface-alt);
+  border: var(--border);
+  animation: pulsation 1.2s ease-in-out infinite;
 }
 
 .carte-lien {
@@ -592,6 +629,42 @@ img {
   font-weight: 800;
 }
 
+/* Suggestions de la recherche (combobox accessible, s13-av1) */
+.suggestions {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 4;
+  max-height: 280px;
+  overflow-y: auto;
+  background: var(--color-surface);
+  border: var(--border);
+  box-shadow: 4px 4px 0 var(--color-text);
+}
+
+.suggestions[hidden] {
+  display: none;
+}
+
+.suggestions [role="option"] {
+  padding: var(--space-3);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.suggestions [role="option"]:hover,
+.suggestions [role="option"][aria-selected="true"] {
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+
+/* Transitions de vue (s13-av2) : la liste se transforme au lieu de claquer */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.25s;
+}
+
 /* Formulaire de contact */
 .contact {
   max-width: var(--container);
@@ -629,6 +702,12 @@ img {
   background: var(--color-surface);
   color: var(--color-text);
   font: 500 var(--text-base) / 1.4 var(--font-sans);
+  transition: box-shadow 0.2s ease-out;
+}
+
+#form-contact input:focus,
+#form-contact textarea:focus {
+  box-shadow: 4px 4px 0 var(--color-primary);
 }
 
 #form-contact button {
@@ -646,6 +725,11 @@ img {
 
 #confirmation[hidden] {
   display: none;
+}
+
+/* Micro-interaction 3 : feedback du submit réussi (« c'est pris en compte ») */
+#confirmation:not([hidden]) {
+  animation: apparition 0.3s ease-out;
 }
 
 /* Histoires */
@@ -758,13 +842,16 @@ img {
   }
 }
 
+/* Règle obligatoire d'accessibilité (WCAG 2.3.3) : plus aucune animation si la personne le demande */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  .bouton,
-  .carte {
-    transition: none;
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
   }
 }

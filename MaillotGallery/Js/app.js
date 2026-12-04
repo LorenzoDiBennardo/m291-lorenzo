@@ -48,6 +48,7 @@ const champRecherche = document.getElementById("recherche");
 const puces = Array.prototype.slice.call(document.querySelectorAll(".puce"));
 
 let maillots = [];
+let premierAffichage = true;
 
 /* ---------- Outils ---------- */
 
@@ -117,7 +118,7 @@ function creerCarte(m) {
     : "";
   const badge = m.estOuvert === false ? '<span class="badge">Fiche en préparation</span>' : "";
 
-  return '<article class="carte">' +
+  return '<article class="carte" style="view-transition-name: carte-' + m.id + '">' +
     '<a class="carte-lien" href="#">' +
       '<div class="photo-cadre">' +
         '<span class="tag">' + typeTexte + '</span>' + badge +
@@ -144,7 +145,20 @@ function afficherMaillots(liste) {
     document.getElementById("reinit").addEventListener("click", reinitialiser);
     return;
   }
-  conteneur.innerHTML = liste.map(creerCarte).join("");
+  const html = liste.map(creerCarte).join("");
+  const sansMouvement = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // S13-AV2 : transition de vue native (les cartes glissent vers leur nouvelle place)
+  if (premierAffichage === false && document.startViewTransition && !sansMouvement) {
+    conteneur.classList.remove("entree");
+    document.startViewTransition(function () { conteneur.innerHTML = html; });
+    return;
+  }
+
+  // Premier affichage (ou navigateur sans l'API) : fondu des cartes, pas de « claquement »
+  conteneur.innerHTML = html;
+  conteneur.classList.add("entree");
+  premierAffichage = false;
 }
 
 /* ---------- Filtres et recherche ---------- */
@@ -178,6 +192,22 @@ function brancherFiltres() {
       appliquerFiltres();
     });
   });
+  // Combobox accessible (S13-AV1) : suggestions de clubs pendant la saisie
+  creerCombobox({
+    champ: champRecherche,
+    liste: document.getElementById("suggestions"),
+    annonce: document.getElementById("annonce-recherche"),
+    obtenirSuggestions: function (texte) {
+      const requete = normaliser(texte);
+      const clubs = [];
+      maillots.forEach(function (m) {
+        if (m.club && clubs.indexOf(m.club) === -1 && normaliser(m.club).indexOf(requete) !== -1) { clubs.push(m.club); }
+      });
+      return clubs.slice(0, 6);
+    },
+    surChoix: appliquerFiltres
+  });
+
   // Anti-rebond (S12-AV1) : le filtre attend 300 ms après la dernière frappe
   champRecherche.addEventListener("input", debounce(appliquerFiltres, 300));
   champRecherche.form.addEventListener("submit", function (e) { e.preventDefault(); });
@@ -213,7 +243,11 @@ async function chargerMaillots() {
   // État 1 : Chargement (Loading)
   conteneur.setAttribute("aria-busy", "true");
   compteur.textContent = "";
-  conteneur.innerHTML = "<p class='etat-chargement' role='status'>Chargement des données en cours...</p>";
+  // Skeleton : des rectangles gris qui pulsent (le texte reste pour les lecteurs d'écran)
+  premierAffichage = true;
+  conteneur.classList.remove("entree");
+  conteneur.innerHTML = "<p class='etat-chargement' role='status'>Chargement des données en cours...</p>" +
+    "<div class='carte-squelette' aria-hidden='true'></div>".repeat(8);
 
   try {
     const reponse = await fetch(URL_DONNEES);
