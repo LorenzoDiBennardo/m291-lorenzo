@@ -22,6 +22,7 @@ const PHOTOS_PRESENTES = new Set([
   "images/chelsea-2011-12.jpg",
   "images/espagne-2010.jpg",
   "images/fc-barcelone-2008-09.jpg",
+  "images/france-2018.jpg",
   "images/fc-barcelone-2014-15.jpg",
   "images/france-1998.jpg",
   "images/inter-milan-2009-10.jpg",

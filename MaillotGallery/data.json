@@ -421,13 +421,13 @@
   },
   {
     "id": 22,
-    "titre": "France, domicile 2018",
+    "titre": "France, extérieur 2018",
     "commune": "Paris",
-    "description": "Porté en Russie lors du deuxième titre mondial de la France, après une finale gagnée 4-2 contre la Croatie.",
+    "description": "Maillot extérieur de la saison du deuxième titre mondial de la France, remporté en Russie après une finale gagnée 4-2 contre la Croatie.",
     "prixMoyen": 110.0,
     "estOuvert": true,
     "tags": [
-      "bleu",
+      "blanc",
       "coupe-du-monde",
       "années-2010"
     ],
@@ -435,7 +435,7 @@
     "club": "France",
     "saison": "2018",
     "annee": 2018,
-    "type": "domicile",
+    "type": "exterieur",
     "sponsor": "Aucun",
     "equipementier": "Nike"
   },
