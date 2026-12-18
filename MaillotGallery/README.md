@@ -8,10 +8,11 @@ Site en ligne : https://lorenzodibennardo.github.io/m291-lorenzo/MaillotGallery/
 
 ## Ce que fait le site
 
-- Page d'accueil : une grille de maillots (photo, club, saison, sponsor), avec un maillot à la une.
+- Page d'accueil (écran 1) : une grille de maillots (photo, club, saison, sponsor), avec un maillot à la une.
 - Recherche instantanée avec suggestions de clubs (combobox accessible au clavier et aux lecteurs d'écran).
-- Filtres : Domicile, Extérieur, Saisons 2010 et après, Club, Saison, et un bouton pour tout réinitialiser.
-- Page de détail (detail.html?id=3) : grande photo, club, ville, saison, type, sponsor, équipementier, anecdote, et liens vers le maillot précédent et suivant.
+- Filtres rapides sur l'accueil : Domicile, Extérieur, Saisons 2010 et après.
+- Page Filtres (filtres.html, l'écran 3 du brief) : Club, Saison, Type, Saisons récentes, avec « Appliquer les filtres » et « Réinitialiser ». Les choix reviennent sur l'accueil dans l'adresse (index.html?club=Liverpool&type=domicile), avec un rappel des filtres actifs et un bouton pour tout réinitialiser.
+- Page de détail (detail.html?id=3, l'écran 2 du brief) : grande photo, club, ville, saison, type, sponsor, équipementier, anecdote, et liens vers le maillot précédent et suivant.
 - Formulaire de contact de démonstration : le message n'est pas envoyé, le site n'a pas de serveur.
 - Les états de l'interface sont tous gérés : chargement (avec skeleton), succès, aucun résultat, erreur avec bouton Réessayer, fiche introuvable.
 
@@ -20,13 +21,15 @@ Site en ligne : https://lorenzodibennardo.github.io/m291-lorenzo/MaillotGallery/
 ```
 MaillotGallery/
 ├── index.html          page d'accueil
-├── detail.html         page de détail d'un maillot
+├── detail.html         page de détail d'un maillot (écran 2)
+├── filtres.html        page des filtres (écran 3)
 ├── style.css           tous les styles (mobile first)
 ├── data.json           la base : 32 fiches de maillots
 ├── js/
 │   ├── commun.js       outils partagés (liste des photos, dessin de secours, échappement du HTML)
 │   ├── app.js          page d'accueil : fetch, cartes, recherche, filtres, formulaire
-│   └── detail.js       page de détail
+│   ├── detail.js       page de détail
+│   └── filtres.js      page des filtres
 ├── exercices/
 │   ├── s12/debounce.js     anti-rebond de la recherche (atelier S12-AV1)
 │   └── s13/combobox.js     combobox accessible WAI-ARIA (atelier S13-AV1)

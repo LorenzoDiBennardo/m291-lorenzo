@@ -57,7 +57,9 @@ Photos et corrections des fiches
 
 Ce qui manquait par rapport au brief
 - L'écran 2 (détail d'un maillot) n'existait pas : les cartes ne menaient nulle part. Ajout de detail.html et js/detail.js (grande photo, club, saison, type, sponsor, équipementier, anecdote, retour à la liste, maillot précédent et suivant).
-- L'écran 3 demandait des filtres par club et par saison : ajout de deux listes déroulantes et d'un bouton Réinitialiser les filtres.
+- L'écran 3 du brief (les filtres) n'existait pas non plus comme page : je m'en suis rendu compte en voyant que le site n'avait que 2 pages au lieu des 3 écrans prévus. Ajout de filtres.html et js/filtres.js (club, saison, type, saisons récentes, Appliquer et Réinitialiser).
+- Les choix de la page Filtres reviennent sur l'accueil dans l'adresse (index.html?club=...), que app.js relit. L'accueil affiche un rappel des filtres actifs avec un bouton pour tout réinitialiser, et la page Filtres s'ouvre déjà remplie avec l'état actuel.
+- Bug trouvé en test : le bouton Réinitialiser de la page Filtres ne remettait pas « Tous » sur le type de maillot. Corrigé.
 
 Solidité
 - Cas de panne gérés sur les deux pages : chargement, aucun résultat, erreur réseau avec bouton Réessayer, identifiant de fiche inconnu.

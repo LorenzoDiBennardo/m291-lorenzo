@@ -8,10 +8,12 @@
 const conteneur = document.getElementById("liste-cartes");
 const compteur = document.getElementById("compteur");
 const champRecherche = document.getElementById("recherche");
-const selectClub = document.getElementById("filtre-club");
-const selectSaison = document.getElementById("filtre-saison");
+const resume = document.getElementById("resume-filtres");
+const boutonReinit = document.getElementById("reinit-filtres");
 const puces = Array.prototype.slice.call(document.querySelectorAll(".puce"));
 
+// Filtres choisis sur la page filtres.html (transmis dans l'adresse : ?club=...&saison=...)
+const filtresPage = { club: "", saison: "" };
 let maillots = [];
 let premierAffichage = true;
 
@@ -86,35 +88,58 @@ function appliquerFiltres() {
   const liste = maillots.filter(function (m) {
     const okType = (!domicile && !exterieur) || (domicile && m.type === "domicile") || (exterieur && m.type === "exterieur");
     const okAnnee = !recent || Number(m.annee) >= 2010;
-    const okClub = !selectClub.value || m.club === selectClub.value;
-    const okSaison = !selectSaison.value || m.saison === selectSaison.value;
+    const okClub = !filtresPage.club || m.club === filtresPage.club;
+    const okSaison = !filtresPage.saison || m.saison === filtresPage.saison;
     const texte = normaliser([m.titre, m.club, m.commune, m.saison, m.sponsor, m.equipementier, (m.tags || []).join(" ")].join(" "));
     const okTexte = !requete || texte.indexOf(requete) !== -1;
     return okType && okAnnee && okClub && okSaison && okTexte;
   });
+  afficherResume();
   afficherMaillots(liste);
 }
 
-// Remplit les listes « Club » et « Saison » à partir des données (valeurs uniques, triées)
-function remplirListes() {
-  selectClub.length = 1;   // garde seulement « Tous les clubs » (évite les doublons après « Réessayer »)
-  selectSaison.length = 1;
-  const clubs = [];
-  const saisons = [];
-  maillots.forEach(function (m) {
-    if (m.club && clubs.indexOf(m.club) === -1) { clubs.push(m.club); }
-    if (m.saison && saisons.indexOf(m.saison) === -1) { saisons.push(m.saison); }
+// Lit les filtres envoyés par la page filtres.html (ex. index.html?club=Liverpool&type=domicile)
+// et les applique aux puces, à la recherche et aux listes.
+function lireFiltresAdresse() {
+  const params = new URLSearchParams(window.location.search);
+  filtresPage.club = params.get("club") || "";
+  filtresPage.saison = params.get("saison") || "";
+  champRecherche.value = params.get("q") || "";
+  puces.forEach(function (p) {
+    const actif = (p.dataset.filtre === "recent" && params.get("recent") === "1") ||
+      (p.dataset.filtre === params.get("type"));
+    p.setAttribute("aria-pressed", String(actif));
   });
-  clubs.sort(function (a, b) { return a.localeCompare(b, "fr"); });
-  saisons.sort().reverse();
-  clubs.forEach(function (c) { selectClub.add(new Option(c, c)); });
-  saisons.forEach(function (s) { selectSaison.add(new Option(s, s)); });
+}
+
+// Affiche « Filtres : Club X, Saison Y » et le bouton Réinitialiser quand un filtre de la page est actif
+function afficherResume() {
+  const morceaux = [];
+  if (filtresPage.club) { morceaux.push("Club : " + filtresPage.club); }
+  if (filtresPage.saison) { morceaux.push("Saison : " + filtresPage.saison); }
+  resume.textContent = morceaux.length ? "Filtres : " + morceaux.join(", ") : "";
+  resume.hidden = morceaux.length === 0;
+  boutonReinit.hidden = morceaux.length === 0;
+}
+
+// Avant d'ouvrir la page Filtres, on lui transmet l'état actuel (puces, recherche, club, saison)
+// pour qu'elle s'ouvre déjà remplie.
+function brancherLienFiltres() {
+  document.getElementById("lien-filtres").addEventListener("click", function (event) {
+    const params = new URLSearchParams();
+    if (filtreActif("domicile") && !filtreActif("exterieur")) { params.set("type", "domicile"); }
+    if (filtreActif("exterieur") && !filtreActif("domicile")) { params.set("type", "exterieur"); }
+    if (filtreActif("recent")) { params.set("recent", "1"); }
+    if (champRecherche.value.trim()) { params.set("q", champRecherche.value.trim()); }
+    if (filtresPage.club) { params.set("club", filtresPage.club); }
+    if (filtresPage.saison) { params.set("saison", filtresPage.saison); }
+    event.currentTarget.href = "filtres.html" + (params.toString() ? "?" + params : "");
+  });
 }
 
 function brancherFiltres() {
-  selectClub.addEventListener("change", appliquerFiltres);
-  selectSaison.addEventListener("change", appliquerFiltres);
-  document.getElementById("reinit-filtres").addEventListener("click", reinitialiser);
+  brancherLienFiltres();
+  boutonReinit.addEventListener("click", reinitialiser);
   puces.forEach(function (p) {
     p.addEventListener("click", function () {
       p.setAttribute("aria-pressed", String(p.getAttribute("aria-pressed") !== "true"));
@@ -145,8 +170,9 @@ function brancherFiltres() {
 function reinitialiser() {
   puces.forEach(function (p) { p.setAttribute("aria-pressed", "false"); });
   champRecherche.value = "";
-  selectClub.value = "";
-  selectSaison.value = "";
+  filtresPage.club = "";
+  filtresPage.saison = "";
+  window.history.replaceState(null, "", "index.html#collection");   // l'adresse ne garde plus les anciens filtres
   appliquerFiltres();
   champRecherche.focus();
 }
@@ -196,7 +222,7 @@ async function chargerMaillots() {
 
     // État 2 : Succès (Success)
     maillots = donnees;
-    remplirListes();
+    lireFiltresAdresse();
     appliquerFiltres();
   } catch (erreur) {
     // État 4 : Erreur (Error)

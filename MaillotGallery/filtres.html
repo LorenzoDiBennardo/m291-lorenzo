@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Filtres | MaillotGallery</title>
+  <meta name="description" content="Choisissez un club, une saison ou un type de maillot pour affiner la collection.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 fill=%27%231e40ff%27/%3E%3Cpath d=%27M31 14 L11 26 L4 46 L20 52 L23 44 L23 90 L77 90 L77 44 L80 52 L96 46 L89 26 L69 14 Q50 28 31 14 Z%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="lien-evitement" href="#filtres">Aller aux filtres</a>
+
+  <header class="entete">
+    <div class="entete-contenu">
+      <a class="marque" href="index.html">MaillotGallery</a>
+      <nav aria-label="Navigation principale">
+        <a href="index.html#collection">Collection</a>
+        <a href="index.html#histoires">Histoires</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-fiche" id="filtres" aria-busy="true">
+    <a class="retour" href="index.html#collection">&larr; Retour à la collection</a>
+    <h1 class="titre-page">Filtres</h1>
+    <!-- Le formulaire est injecté ici par js/filtres.js (les listes Club et Saison viennent de data.json) -->
+    <div id="contenu-filtres">
+      <noscript><p class="etat-erreur">Activez JavaScript pour utiliser les filtres.</p></noscript>
+    </div>
+  </main>
+
+  <footer class="pied">
+    <p>© 2026 Lorenzo</p>
+    <p>Projet M291 au CPNV</p>
+  </footer>
+  <script src="js/commun.js"></script>
+  <script src="js/filtres.js"></script>
+</body>
+</html>
