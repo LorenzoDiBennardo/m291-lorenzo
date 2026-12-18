@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MaillotGallery, la vitrine des maillots de foot</title>
   <meta name="description" content="Parcourez et comparez des maillots de foot : clubs, saisons, sponsors et anecdotes. Une vitrine, pas une boutique.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 fill=%27%231e40ff%27/%3E%3Cpath d=%27M31 14 L11 26 L4 46 L20 52 L23 44 L23 90 L77 90 L77 44 L80 52 L96 46 L89 26 L69 14 Q50 28 31 14 Z%27 fill=%27%23fff%27/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -12,10 +13,11 @@
 
   <header class="entete">
     <div class="entete-contenu">
-      <a class="marque" href="#">MaillotGallery</a>
+      <a class="marque" href="index.html">MaillotGallery</a>
       <nav aria-label="Navigation principale">
         <a href="#collection">Collection</a>
         <a href="#histoires">Histoires</a>
+        <a href="#contact">Contact</a>
       </nav>
     </div>
   </header>
@@ -43,7 +45,7 @@
               <div><dt>Équipementier</dt><dd>Nike</dd></div>
               <div><dt>Sponsor</dt><dd>Qatar Airways</dd></div>
             </dl>
-            <a class="bouton bouton-primaire" href="#">Voir la fiche</a>
+            <a class="bouton bouton-primaire" href="detail.html?id=2">Voir la fiche</a>
           </div>
         </article>
       </aside>
@@ -68,11 +70,22 @@
           <li><button class="puce" type="button" data-filtre="exterieur" aria-pressed="false">Extérieur</button></li>
           <li><button class="puce" type="button" data-filtre="recent" aria-pressed="false">Saisons 2010 et après</button></li>
         </ul>
+        <div class="listes">
+          <div class="liste-champ">
+            <label for="filtre-club">Club</label>
+            <select id="filtre-club"><option value="">Tous les clubs</option></select>
+          </div>
+          <div class="liste-champ">
+            <label for="filtre-saison">Saison</label>
+            <select id="filtre-saison"><option value="">Toutes les saisons</option></select>
+          </div>
+          <button class="bouton-texte" type="button" id="reinit-filtres">Réinitialiser les filtres</button>
+        </div>
       </div>
 
       <section id="liste-cartes" class="cartes-grille" aria-busy="true">
         <!-- Les cartes sont injectées ici par js/app.js -->
-        <noscript><p class="etat-erreur">Active JavaScript pour afficher la collection.</p></noscript>
+        <noscript><p class="etat-erreur">Activez JavaScript pour afficher la collection.</p></noscript>
       </section>
     </section>
 
@@ -87,6 +100,7 @@
 
         <button class="bouton bouton-primaire" type="submit">Envoyer</button>
         <p id="confirmation" role="status" hidden>Merci, votre message a bien été enregistré.</p>
+        <p class="note-form">Formulaire de démonstration : le message n'est pas envoyé.</p>
       </form>
     </section>
 
@@ -113,6 +127,7 @@
     <p>© 2026 Lorenzo</p>
     <p>Projet M291 au CPNV</p>
   </footer>
+  <script src="js/commun.js"></script>
   <script src="exercices/s12/debounce.js"></script>
   <script src="exercices/s13/combobox.js"></script>
   <script src="js/app.js"></script>
